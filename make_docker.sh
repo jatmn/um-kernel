@@ -54,7 +54,6 @@ run_in_docker()
         -u "$(id -u):$(id -g)" \
         -v "$(pwd):${DOCKER_WORK_DIR}" \
         -v /etc/localtime:/etc/localtime:ro \
-        -v /etc/timezone:/etc/timezone:ro \
         -e "PREFIX=${PREFIX}" \
         -e "RELEASE_VERSION=${RELEASE_VERSION:-999.999.999}" \
         -e "ONLY_CHECK_STAGED=${ONLY_CHECK_STAGED:-}" \
