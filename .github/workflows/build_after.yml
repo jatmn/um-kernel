@@ -1,0 +1,12 @@
+name: i.MX8 kernel CI (after)
+on:
+  push:
+    branches: ['ci/tz-*-after']
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  kernel:
+    uses: ./.github/workflows/paired_after.yml
+    secrets:
+      ULTIMAKER_CI_PAT: ${{ secrets.GITHUB_TOKEN }}
