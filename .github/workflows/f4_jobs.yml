@@ -1,0 +1,17 @@
+on:
+  workflow_call:
+    secrets:
+      ULTIMAKER_CI_PAT:
+        required: true
+jobs:
+  Prepare:
+    name: 'Prepare'
+    uses: jatmn/embedded-workflows/.github/workflows/prepare_env.yml@fd0bb6305bb75e5abed1292da6bb1643f969eb99
+    secrets: inherit
+  Build:
+    name: 'Build'
+    needs: Prepare
+    uses: jatmn/embedded-workflows/.github/workflows/build.yml@968865d009422a610f25c371d90191d718f9160b
+    with:
+      RELEASE_VERSION: ${{ needs.Prepare.outputs.RELEASE_VERSION }}
+    secrets: inherit

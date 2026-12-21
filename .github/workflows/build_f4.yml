@@ -1,0 +1,12 @@
+name: factor-4-belt kernel build with timezone fix
+on:
+  push:
+    branches: ['ci/tzf4-build']
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  kernel:
+    uses: ./.github/workflows/f4_jobs.yml
+    secrets:
+      ULTIMAKER_CI_PAT: ${{ secrets.GITHUB_TOKEN }}
