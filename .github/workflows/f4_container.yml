@@ -1,0 +1,20 @@
+name: factor-4-belt build container start
+on:
+  push:
+    branches: ['ci/tzf4-container']
+permissions:
+  contents: read
+jobs:
+  container:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, ubuntu-26.04]
+        script: [make_docker_old.sh, make_docker.sh]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Start the v1 build container and check the toolchain
+        run: |
+          grep '^DOCKER_IMAGE_RELEASED' ${{ matrix.script }}
+          sh -euc '. ./${{ matrix.script }}; run_in_docker ./docker_env/buildenv_check.sh; run_in_docker date'
