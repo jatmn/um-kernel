@@ -1,0 +1,11 @@
+name: ShellCheck without Linux
+on:
+  push:
+    branches: ['ci/sc-um']
+permissions:
+  contents: read
+jobs:
+  lint:
+    uses: ./.github/workflows/sc_jobs.yml
+    secrets:
+      ULTIMAKER_CI_PAT: ${{ secrets.GITHUB_TOKEN }}
