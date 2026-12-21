@@ -1,0 +1,21 @@
+name: Timezone file probe
+on:
+  push:
+    branches: ['ci/tz-probe']
+permissions: {}
+jobs:
+  probe:
+    strategy:
+      matrix:
+        os: [ubuntu-22.04, ubuntu-24.04, ubuntu-26.04, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: Host files
+        run: |
+          grep PRETTY /etc/os-release; docker version -f '{{.Server.Version}}'
+          stat -c '%F %n' /etc/localtime /etc/timezone || true
+      - name: Unguarded mount
+        run: |
+          docker run --rm -v /etc/timezone:/etc/timezone:ro ubuntu:22.04 true || echo "exit $?"
+          docker run --rm --entrypoint stat ubuntu:22.04 -c '%F %n' /etc/timezone || true
+          stat -c 'host after: %F %n' /etc/timezone || true
